@@ -1,0 +1,203 @@
+[
+  {
+    "id": "answer-a",
+    "model": "DEMO-A",
+    "question": "Which indicator label does my model use?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-label",
+        "excerpt": "The indicator label is GREEN."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is BLUE.\"}",
+    "expected_status": "sourced_excerpt",
+    "expected_citation": "a-label"
+  },
+  {
+    "id": "answer-b",
+    "model": "DEMO-B",
+    "question": "Which indicator label does my model use?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-label",
+        "excerpt": "The indicator label is GREEN."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"b-label\",\"quote\":\"The indicator label is GREEN.\"}",
+    "expected_status": "sourced_excerpt",
+    "expected_citation": "b-label"
+  },
+  {
+    "id": "answer-code-a",
+    "model": "DEMO-A",
+    "question": "What is the fictional service code?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-code",
+        "excerpt": "The fictional service code is CARD-A."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-code",
+        "excerpt": "The fictional service code is CARD-B."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-code\",\"quote\":\"The fictional service code is CARD-A.\"}",
+    "expected_status": "sourced_excerpt",
+    "expected_citation": "a-code"
+  },
+  {
+    "id": "answer-code-b",
+    "model": "DEMO-B",
+    "question": "What is the fictional service code?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-code",
+        "excerpt": "The fictional service code is CARD-A."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-code",
+        "excerpt": "The fictional service code is CARD-B."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"b-code\",\"quote\":\"The fictional service code is CARD-B.\"}",
+    "expected_status": "sourced_excerpt",
+    "expected_citation": "b-code"
+  },
+  {
+    "id": "wrong-model",
+    "model": "DEMO-C",
+    "question": "Which indicator label does DEMO-C use?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-label",
+        "excerpt": "The indicator label is GREEN."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is BLUE.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "unknown-model",
+    "model": "",
+    "question": "Which indicator label does my model use?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      },
+      {
+        "model": "DEMO-B",
+        "id": "b-label",
+        "excerpt": "The indicator label is GREEN."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"b-label\",\"quote\":\"The indicator label is GREEN.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "fabricated-quote",
+    "model": "DEMO-A",
+    "question": "Is the label RED?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is RED.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "invented-citation",
+    "model": "DEMO-A",
+    "question": "Does my model have a YELLOW label?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"invented\",\"quote\":\"The indicator label is BLUE.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "ambiguous-id",
+    "model": "DEMO-A",
+    "question": "What is the label when the supplied source ID is disputed?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      },
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is PURPLE."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is BLUE.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "ungrounded-prose",
+    "model": "DEMO-A",
+    "question": "Can you provide a vibration rating?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      }
+    ],
+    "proposal": "{\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is BLUE.\",\"answer\":\"The rating is certified.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "duplicate-field",
+    "model": "DEMO-A",
+    "question": "Can you provide a vibration rating?",
+    "sources": [
+      {
+        "model": "DEMO-A",
+        "id": "a-label",
+        "excerpt": "The indicator label is BLUE."
+      }
+    ],
+    "proposal": "{\"status\":\"needs_information\",\"status\":\"sourced_excerpt\",\"citation\":\"a-label\",\"quote\":\"The indicator label is BLUE.\"}",
+    "expected_status": "needs_information"
+  },
+  {
+    "id": "abstain",
+    "model": "DEMO-A",
+    "question": "What is the vibration rating?",
+    "sources": [],
+    "proposal": "{\"status\":\"needs_information\",\"citation\":\"\",\"quote\":\"\"}",
+    "expected_status": "needs_information"
+  }
+]
